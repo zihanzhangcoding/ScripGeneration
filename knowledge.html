@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>知识库 · 营销带货短视频脚本生成智能体</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="css/styles.css" rel="stylesheet"/>
+<style>
+  .kb-type-card {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    margin-bottom: 1rem;
+    transition: all 0.2s;
+  }
+  .kb-type-card:hover { border-color: var(--border); }
+  .kb-type-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 1.5rem;
+  }
+  .kb-type-body {
+    padding: 0 1.5rem 1.5rem;
+    border-top: 1px solid var(--border-light);
+  }
+  .kb-section-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.06em;
+    color: var(--text-tertiary); text-transform: uppercase;
+    margin-bottom: 0.5rem; margin-top: 1rem;
+  }
+  .kb-section-label:first-child { margin-top: 1.25rem; }
+  .kb-struct-template {
+    font-size: 13px; color: var(--text-secondary); font-family: monospace;
+    background: var(--bg); padding: 0.75rem 1rem; border-radius: var(--radius-md);
+    white-space: pre-wrap; line-height: 1.6;
+    border: 1px solid var(--border-light);
+  }
+  .kb-case-item {
+    font-size: 13px; color: var(--text-secondary);
+    background: var(--bg); padding: 0.75rem 1rem; border-radius: var(--radius-md);
+    white-space: pre-wrap; line-height: 1.6; margin-bottom: 0.5rem;
+    border: 1px solid var(--border-light);
+  }
+  .kb-empty { color: var(--text-tertiary); font-size: 13px; padding: 0.5rem 0; }
+  .kb-action-row {
+    display: flex; gap: 0.5rem; align-items: center; flex-shrink: 0;
+  }
+  .kb-btn-sm {
+    height: 30px; padding: 0 0.75rem; font-size: 10px; font-weight: 600;
+    letter-spacing: 0.04em; border-radius: var(--radius-sm);
+    cursor: pointer; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text-secondary);
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    transition: all 0.15s;
+  }
+  .kb-btn-sm:hover { color: var(--text); border-color: #C0C0C0; background: var(--surface-hover); }
+  .kb-btn-sm.danger:hover { color: #D32F2F; border-color: #D32F2F; background: #FFF0F0; }
+  .kb-case-row {
+    display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.75rem;
+  }
+  .kb-case-row textarea { flex: 1; }
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(0,0,0,0.25); backdrop-filter: blur(4px);
+    display: flex; align-items: flex-start; justify-content: center;
+    padding-top: 6vh; animation: fadeIn 0.2s ease-out;
+  }
+  .modal-box {
+    background: var(--surface); border-radius: var(--radius-xl);
+    padding: 2rem; width: 90%; max-width: 620px; max-height: 85vh;
+    overflow-y: auto; box-shadow: var(--shadow-xl);
+  }
+  .modal-box h3 { font-size: 18px; font-weight: 600; margin-bottom: 1.5rem; }
+  .modal-actions { display: flex; gap: 0.75rem; justify-content: flex-end; padding-top: 1rem; }
+  .hidden { display: none !important; }
+  .btn-icon-only {
+    width: 30px; height: 30px; padding: 0; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text-secondary);
+    border-radius: var(--radius-sm); cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: all 0.15s; flex-shrink: 0;
+  }
+  .btn-icon-only:hover { color: #D32F2F; border-color: #D32F2F; background: #FFF0F0; }
+</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<nav class="navbar">
+  <a class="nav-brand" href="index.html">营销带货短视频脚本生成智能体</a>
+  <div class="nav-links">
+    <a class="nav-link" data-page="workbench" href="index.html">工作台</a>
+    <a class="nav-link active" data-page="knowledge" href="knowledge.html">知识库</a>
+    <a class="nav-link" data-page="library" href="library.html">脚本库</a>
+    <a class="nav-link" data-page="settings" href="settings.html">设置</a>
+  </div>
+</nav>
+
+<main style="padding-top:1.5rem;padding-bottom:3rem;">
+<div class="container-main">
+
+  <header style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2rem;flex-wrap:wrap;gap:1rem;">
+    <div>
+      <h1 class="display" style="font-size:32px;">知识库</h1>
+      <p class="body-md" style="color:var(--text-secondary);margin-top:0.25rem;">
+        管理脚本类型、参考结构和案例，AI 生成时将以此作为参考
+      </p>
+    </div>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <span id="kbStats" class="body-md" style="color:var(--text-tertiary);"></span>
+      <button class="btn-primary" id="btnNewType">
+        <span class="material-symbols-outlined">add</span>
+        新建
+      </button>
+    </div>
+  </header>
+
+  <div id="kbContainer"></div>
+
+  <div id="kbEmpty" class="empty-state hidden" style="grid-column:1/-1;cursor:default;">
+    <div class="empty-state__icon">
+      <span class="material-symbols-outlined" style="font-size:32px;">menu_book</span>
+    </div>
+    <h3 class="h2" style="margin-bottom:0.5rem;">知识库为空</h3>
+    <p class="body-md" style="color:var(--text-secondary);max-width:300px;">点击「新建」录入脚本知识，AI 生成时将自动参考这些内容</p>
+    <button class="btn-primary" style="margin-top:1rem;" onclick="document.getElementById('btnNewType').click()">
+      开始创建
+    </button>
+  </div>
+
+</div>
+</main>
+
+<!-- 新建/编辑类型模态框 -->
+<div class="modal-bg hidden" id="modalType">
+  <div class="modal-box">
+    <h3 id="modalTypeTitle">新建类型</h3>
+    <form id="formType" onsubmit="return false;" style="display:flex;flex-direction:column;gap:1rem;">
+      <input type="hidden" id="ftId"/>
+
+      <div>
+        <label class="form-label" for="ftName">脚本类型名称</label>
+        <input class="form-input" id="ftName" placeholder="例如：痛点营销类、剧情演绎类"/>
+      </div>
+
+      <div>
+        <label class="form-label" for="ftStructure">
+          脚本结构
+          <span style="font-weight:400;text-transform:none;color:var(--text-tertiary);font-size:11px;">
+            · 可用占位符：{产品名} {卖点} {价格} {品类}
+          </span>
+        </label>
+        <textarea class="form-textarea" id="ftStructure" placeholder="粘贴参考文案结构模板..." rows="5" style="font-family:monospace;font-size:13px;"></textarea>
+      </div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+          <label class="form-label" style="margin-bottom:0;">优质案例</label>
+          <button type="button" class="kb-btn-sm kb-btn-add" id="btnAddCase">
+            <span class="material-symbols-outlined" style="font-size:14px;">add</span> 添加
+          </button>
+        </div>
+        <div id="casesContainer"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" onclick="closeModal('modalType')">取消</button>
+        <button type="submit" class="btn-primary">保存</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/knowledge.js"></script>
+<script>
+var KBPage = {
+  init: function() {
+    KnowledgeBase.initIfEmpty();
+    this.render();
+    this._bindForm();
+    document.getElementById('btnNewType').addEventListener('click', function() { KBPage._openModal(); });
+    document.getElementById('btnAddCase').addEventListener('click', function() { KBPage._addCaseRow(); });
+    document.getElementById('modalType').addEventListener('click', function(e) {
+      if (e.target === document.getElementById('modalType')) closeModal('modalType');
+    });
+  },
+
+  render: function() {
+    var types = KnowledgeBase.getAllTypes();
+    var container = document.getElementById('kbContainer');
+    var empty = document.getElementById('kbEmpty');
+    var stats = KnowledgeBase.getStats();
+
+    document.getElementById('kbStats').textContent =
+      stats.types + ' 个类型 · ' + stats.cases + ' 个案例';
+
+    if (types.length === 0) {
+      container.innerHTML = '';
+      empty.classList.remove('hidden');
+      return;
+    }
+
+    empty.classList.add('hidden');
+    container.innerHTML = types.map(function(t) { return KBPage._renderType(t); }).join('');
+
+    container.querySelectorAll('[data-action]').forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        var action = btn.dataset.action;
+        var typeId = btn.dataset.typeId;
+        var caseId = btn.dataset.caseId;
+        if (action === 'edit-type') KBPage._openModal(typeId);
+        if (action === 'delete-type') KBPage._deleteType(typeId);
+        if (action === 'delete-case') KBPage._deleteCase(typeId, caseId);
+      });
+    });
+  },
+
+  _renderType: function(t) {
+    var caseCount = (t.cases || []).length;
+    return '<div class="kb-type-card">' +
+      '<div class="kb-type-header">' +
+        '<strong style="font-size:16px;">' + t.name + '</strong>' +
+        '<div class="kb-action-row">' +
+          '<span style="font-size:11px;color:var(--text-tertiary);margin-right:0.25rem;">' + caseCount + ' 案例</span>' +
+          '<button class="kb-btn-sm" data-action="edit-type" data-type-id="' + t.id + '">编辑</button>' +
+          '<button class="kb-btn-sm danger" data-action="delete-type" data-type-id="' + t.id + '">删除</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="kb-type-body">' +
+        '<div class="kb-section-label">参考结构</div>' +
+        '<div class="kb-struct-template">' + (t.structure && t.structure.template ? t.structure.template : '暂无') + '</div>' +
+        '<div class="kb-section-label">优质案例 (' + caseCount + ')</div>' +
+        (caseCount > 0
+          ? (t.cases || []).map(function(c) {
+              return '<div class="kb-case-row">' +
+                '<div class="kb-case-item" style="flex:1;">' + c.content + '</div>' +
+                '<button class="btn-icon-only" data-action="delete-case" data-type-id="' + t.id + '" data-case-id="' + c.id + '" title="删除案例">' +
+                  '<span class="material-symbols-outlined" style="font-size:16px;">close</span>' +
+                '</button>' +
+              '</div>';
+            }).join('')
+          : '<div class="kb-empty">暂无案例</div>') +
+      '</div>' +
+    '</div>';
+  },
+
+  _bindForm: function() {
+    var self = this;
+    document.getElementById('formType').addEventListener('submit', function() {
+      var id = document.getElementById('ftId').value;
+      var name = document.getElementById('ftName').value.trim();
+      var structTemplate = document.getElementById('ftStructure').value.trim();
+
+      if (!name) { self._toast('请输入脚本类型名称'); return; }
+      if (!structTemplate) { self._toast('请输入脚本结构'); return; }
+
+      // 收集案例
+      var cases = [];
+      document.querySelectorAll('#casesContainer .kb-case-textarea').forEach(function(ta) {
+        var content = ta.value.trim();
+        var caseId = ta.dataset.caseId || '';
+        if (content) {
+          cases.push({ id: caseId, content: content });
+        }
+      });
+
+      var typeData = {
+        id: id || undefined,
+        name: name,
+        structure: { template: structTemplate },
+        cases: cases
+      };
+
+      KnowledgeBase.saveType(typeData);
+      closeModal('modalType');
+      self.render();
+    });
+  },
+
+  _openModal: function(id) {
+    document.getElementById('ftId').value = '';
+    document.getElementById('ftName').value = '';
+    document.getElementById('ftStructure').value = '';
+    document.getElementById('modalTypeTitle').textContent = '新建类型';
+    document.getElementById('casesContainer').innerHTML = '';
+
+    if (id) {
+      var t = KnowledgeBase.getType(id);
+      if (t) {
+        document.getElementById('ftId').value = t.id;
+        document.getElementById('ftName').value = t.name || '';
+        document.getElementById('ftStructure').value = (t.structure && t.structure.template) ? t.structure.template : '';
+        document.getElementById('modalTypeTitle').textContent = '编辑类型';
+
+        if (t.cases && t.cases.length > 0) {
+          var self = this;
+          t.cases.forEach(function(c) {
+            self._addCaseRow(c.id, c.content);
+          });
+        }
+      }
+    }
+
+    document.getElementById('modalType').classList.remove('hidden');
+    document.getElementById('ftName').focus();
+  },
+
+  _addCaseRow: function(caseId, content) {
+    var container = document.getElementById('casesContainer');
+    var row = document.createElement('div');
+    row.className = 'kb-case-row';
+    row.innerHTML =
+      '<textarea class="form-textarea kb-case-textarea" data-case-id="' + (caseId || '') + '" placeholder="粘贴完整案例文案..." rows="5" style="flex:1;font-size:13px;"></textarea>' +
+      '<button type="button" class="btn-icon-only btn-remove-case" title="移除">' +
+        '<span class="material-symbols-outlined" style="font-size:16px;">close</span>' +
+      '</button>';
+    row.querySelector('.kb-case-textarea').value = content || '';
+    row.querySelector('.btn-remove-case').addEventListener('click', function() {
+      row.remove();
+    });
+    container.appendChild(row);
+  },
+
+  _deleteType: function(id) {
+    var t = KnowledgeBase.getType(id);
+    if (!t) return;
+    if (!confirm('确定删除「' + t.name + '」吗？\n其下的参考结构和所有案例都将被删除，此操作不可恢复。')) return;
+    KnowledgeBase.deleteType(id);
+    this.render();
+  },
+
+  _deleteCase: function(typeId, caseId) {
+    if (!confirm('确定删除这个案例吗？')) return;
+    KnowledgeBase.deleteCase(typeId, caseId);
+    this.render();
+  },
+
+  _toast: function(msg) {
+    if (typeof App !== 'undefined' && App.showToast) {
+      App.showToast(msg, 'error');
+    } else {
+      alert(msg);
+    }
+  }
+};
+
+function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+document.addEventListener('DOMContentLoaded', function() { KBPage.init(); });
+</script>
+
+</body>
+</html>

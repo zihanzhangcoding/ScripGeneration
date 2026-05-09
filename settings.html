@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>设置 · 营销带货短视频脚本生成智能体</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="css/styles.css" rel="stylesheet"/>
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<!-- 顶部导航 -->
+<nav class="navbar">
+  <a class="nav-brand" href="index.html">营销带货短视频脚本生成智能体</a>
+  <div class="nav-links">
+    <a class="nav-link" data-page="workbench" href="index.html">工作台</a>
+    <a class="nav-link" data-page="knowledge" href="knowledge.html">知识库</a>
+    <a class="nav-link" data-page="library" href="library.html">脚本库</a>
+    <a class="nav-link active" data-page="settings" href="settings.html">设置</a>
+  </div>
+</nav>
+
+<!-- 主要内容 -->
+<main style="padding-top:1.5rem;padding-bottom:3rem;">
+
+<div class="container-narrow">
+
+  <!-- 头部 -->
+  <header style="margin-bottom:3rem;">
+
+    <h1 class="display" style="font-size:32px;">推送设置</h1>
+    <p class="body-lg" style="color:var(--text-secondary);margin-top:0.5rem;">
+      配置每日爆款脚本邮件推送。推送时间固定为每天早上 9:30。
+    </p>
+  </header>
+
+  <!-- EmailJS 配置说明 -->
+  <div style="background:var(--surface);border:1px solid var(--border-light);padding:1.5rem;margin-bottom:2rem;">
+    <div style="display:flex;align-items:flex-start;gap:0.75rem;">
+      <span class="material-symbols-outlined" style="color:var(--primary);font-size:20px;">info</span>
+      <div>
+        <h3 class="h2" style="font-size:14px;margin-bottom:0.5rem;">使用 EmailJS 发送邮件（免费方案）</h3>
+        <ol class="body-md" style="color:var(--text-secondary);padding-left:1.25rem;display:flex;flex-direction:column;gap:0.25rem;">
+          <li>前往 <a href="https://www.emailjs.com/" target="_blank" style="color:var(--primary);">EmailJS.com</a> 注册免费账号（每月200封免费）</li>
+          <li>添加 Email Service（支持 Gmail、Outlook 等）</li>
+          <li>创建 Email Template，模板中需包含 &#123;&#123;message&#125;&#125;、&#123;&#123;script_content&#125;&#125;、&#123;&#123;date&#125;&#125; 变量</li>
+          <li>在下方填入你的 Public Key、Service ID、Template ID 和 User ID</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- 设置表单 -->
+  <form id="settingsForm" style="display:flex;flex-direction:column;gap:1.5rem;" onsubmit="return false;">
+
+    <div>
+      <label class="form-label" for="email">接收推送的邮箱地址</label>
+      <input class="form-input" id="email" placeholder="your@email.com" type="email"/>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+      <div>
+        <label class="form-label" for="emailjsPublicKey">EmailJS Public Key</label>
+        <input class="form-input" id="emailjsPublicKey" placeholder="从 EmailJS Account 页面获取" type="text"/>
+      </div>
+      <div>
+        <label class="form-label" for="emailUserId">EmailJS User ID</label>
+        <input class="form-input" id="emailUserId" placeholder="你的 User ID" type="text"/>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+      <div>
+        <label class="form-label" for="emailServiceId">Service ID</label>
+        <input class="form-input" id="emailServiceId" placeholder="例如：service_xxxxx" type="text" value="service_default"/>
+      </div>
+      <div>
+        <label class="form-label" for="emailTemplateId">Template ID</label>
+        <input class="form-input" id="emailTemplateId" placeholder="例如：template_xxxxx" type="text" value="template_default"/>
+      </div>
+    </div>
+
+    <!-- 推送开关 -->
+    <div style="display:flex;align-items:center;gap:0.75rem;padding:0.5rem 0;">
+      <input type="checkbox" id="pushEnabled" checked style="accent-color:var(--primary);width:18px;height:18px;"/>
+      <label for="pushEnabled" class="body-md" style="cursor:pointer;">启用每日推送（每天 9:30）</label>
+    </div>
+
+    <!-- 操作按钮 -->
+    <div style="display:flex;gap:1rem;padding-top:1rem;flex-wrap:wrap;">
+      <button class="btn-primary" id="saveSettings" type="button">
+        <span class="material-symbols-outlined">check</span>
+        保存设置
+      </button>
+      <button class="btn-secondary" id="testEmail" type="button">
+        <span class="material-symbols-outlined">send</span>
+        发送测试邮件
+      </button>
+      <button class="btn-secondary" id="pushNow" type="button">
+        <span class="material-symbols-outlined">notifications_active</span>
+        立即推送
+      </button>
+    </div>
+
+  </form>
+
+  <!-- 推送说明 -->
+  <hr class="section-divider"/>
+  <div style="color:var(--text-tertiary);">
+    <h3 class="h2" style="font-size:14px;margin-bottom:0.75rem;color:var(--text-secondary);">关于推送</h3>
+    <ul class="body-md" style="display:flex;flex-direction:column;gap:0.5rem;padding-left:1.25rem;">
+      <li>推送时间为每天 <strong>9:30</strong>，到达该时间后系统会自动发送（需保持页面打开）</li>
+      <li>推送内容为脚本库中每种类型最新的一条脚本</li>
+      <li>每天仅推送一次，不会重复发送</li>
+
+    </ul>
+  </div>
+
+</div>
+
+</main>
+
+<!-- JS -->
+<script src="js/templates.js"></script>
+<script src="js/products.js"></script>
+<script src="js/generator.js"></script>
+<script src="js/library.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/knowledge.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
